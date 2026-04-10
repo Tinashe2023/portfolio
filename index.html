@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Tinashe Hando | ECE Engineer & Quantum Computing Researcher at Lovely Professional University. Quantum ML, Drone Navigation, ECG Signal Processing, AI Systems."
+    />
+    <meta
+      name="keywords"
+      content="Tinashe Hando, Quantum Computing, ECE, AI, Quantum ML, Drone Path Planning, Signal Processing, Lovely Professional University"
+    />
+    <meta name="author" content="Tinashe Hando" />
+
+    <!-- Open Graph for professional sharing -->
+    <meta property="og:title" content="Tinashe Hando | HackerPro Portfolio" />
+    <meta
+      property="og:description"
+      content="ECE Engineer • Quantum Computing Researcher • AI & Intelligent Systems"
+    />
+    <meta property="og:image" content="tinashe.png" />
+    <meta property="og:url" content="https://yourportfolio.link" />
+    <meta property="og:type" content="website" />
+
+    <title>Tinashe Hando | HackerPro Portfolio</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap");
+
+      :root {
+        --neon-cyan: #00ffcc;
+        --neon-green: #00ff00;
+        --bg-dark: #050505;
+        --terminal-bg: rgba(10, 20, 15, 0.92);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background-color: var(--bg-dark);
+        color: var(--neon-cyan);
+        font-family: "Share Tech Mono", monospace;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* Navbar - Netflix-style dark bar with neon accents */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--neon-cyan);
+        z-index: 1000;
+        padding: 15px 5%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        font-size: 1.6rem;
+        font-weight: bold;
+        letter-spacing: 3px;
+        color: var(--neon-green);
+        text-shadow: 0 0 10px var(--neon-green);
+      }
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+      .nav-links a {
+        color: var(--neon-cyan);
+        text-decoration: none;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+      .nav-links a:hover {
+        color: var(--neon-green);
+        text-shadow: 0 0 15px var(--neon-green);
+      }
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -2px;
+        left: 0;
+        background: var(--neon-green);
+        transition: width 0.3s;
+      }
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        background: transparent;
+        border: 1px solid var(--neon-cyan);
+        color: var(--neon-cyan);
+        padding: 8px 20px;
+        border-radius: 4px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .nav-cta:hover {
+        background: var(--neon-cyan);
+        color: #050505;
+        box-shadow: 0 0 20px var(--neon-cyan);
+      }
+
+      /* 3D Canvas Background */
+      #canvas-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        opacity: 0.55;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 90px 20px 60px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Glitch Hero */
+      .glitch {
+        font-size: 4rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        position: relative;
+        text-shadow:
+          0.05em 0 0 #f00,
+          -0.025em -0.05em 0 #0f0,
+          0.025em 0.05em 0 #00f;
+        animation: glitch 600ms infinite;
+        margin-bottom: 10px;
+        text-align: center;
+        letter-spacing: 6px;
+      }
+      @keyframes glitch {
+        0%,
+        100% {
+          text-shadow:
+            0.05em 0 0 #f00,
+            -0.05em -0.025em 0 #0f0,
+            -0.025em 0.05em 0 #00f;
+        }
+        14% {
+          text-shadow:
+            0.05em 0 0 #f00,
+            -0.05em -0.025em 0 #0f0,
+            -0.025em 0.05em 0 #00f;
+        }
+        15% {
+          text-shadow:
+            -0.05em -0.025em 0 #f00,
+            0.025em 0.025em 0 #0f0,
+            -0.05em -0.05em 0 #00f;
+        }
+        49% {
+          text-shadow:
+            -0.05em -0.025em 0 #f00,
+            0.025em 0.025em 0 #0f0,
+            -0.05em -0.05em 0 #00f;
+        }
+        50% {
+          text-shadow:
+            0.025em 0.05em 0 #f00,
+            0.05em 0 0 #0f0,
+            0 -0.05em 0 #00f;
+        }
+        99% {
+          text-shadow:
+            0.025em 0.05em 0 #f00,
+            0.05em 0 0 #0f0,
+            0 -0.05em 0 #00f;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .glitch {
+          animation: none;
+        }
+      }
+
+      .hero-tagline {
+        text-align: center;
+        font-size: 1.4rem;
+        color: var(--neon-green);
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      /* Profile */
+      .profile-wrapper {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 50px;
+      }
+      .profile-frame {
+        width: 180px;
+        height: 180px;
+        border: 3px dashed var(--neon-cyan);
+        border-radius: 50%;
+        padding: 8px;
+        box-shadow: 0 0 30px rgba(0, 255, 204, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 255, 204, 0.08);
+        transition: all 0.4s ease;
+      }
+      .profile-frame:hover {
+        border-style: solid;
+        box-shadow: 0 0 50px rgba(0, 255, 204, 0.8);
+        transform: scale(1.08) rotate(3deg);
+      }
+      .profile-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        filter: grayscale(90%) contrast(110%);
+        transition: filter 0.5s ease;
+      }
+      .profile-frame:hover .profile-img {
+        filter: grayscale(0%) contrast(100%);
+      }
+
+      /* Terminal */
+      .terminal {
+        background: var(--terminal-bg);
+        border: 1px solid var(--neon-cyan);
+        border-radius: 6px;
+        padding: 28px;
+        margin-bottom: 70px;
+        box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+      }
+      .terminal-header {
+        border-bottom: 1px dashed var(--neon-cyan);
+        padding-bottom: 14px;
+        margin-bottom: 22px;
+        color: #777;
+        font-size: 0.95rem;
+      }
+      .log {
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+      .log::before {
+        content: "system@admin:~# ";
+        color: var(--neon-green);
+      }
+      .typewriter-text {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 0.15em solid var(--neon-green);
+        animation:
+          typing 3.8s steps(45, end),
+          blink-caret 0.8s step-end infinite;
+      }
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+      @keyframes blink-caret {
+        50% {
+          border-color: transparent;
+        }
+      }
+
+      /* Section Titles */
+      .section-title {
+        font-size: 1.8rem;
+        color: var(--neon-green);
+        margin: 80px 0 30px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #222;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .section-title::before {
+        content: "> ";
+        color: var(--neon-cyan);
+      }
+
+      /* Cards */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: rgba(8, 8, 8, 0.75);
+        border: 1px solid #222;
+        padding: 28px;
+        transition: all 0.4s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--neon-cyan),
+          transparent
+        );
+        transition: all 0.6s;
+      }
+      .card:hover::before {
+        left: 100%;
+      }
+      .card:hover {
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 25px rgba(0, 255, 204, 0.25);
+        transform: translateY(-6px);
+      }
+      .card h3 {
+        margin-bottom: 8px;
+        color: #fff;
+        font-size: 1.25rem;
+      }
+      .card .meta {
+        font-size: 0.8rem;
+        color: var(--neon-green);
+        margin-bottom: 16px;
+      }
+      .card p {
+        color: #ccc;
+        font-size: 0.95rem;
+      }
+
+      /* Timeline for Experience */
+      .timeline {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 30px;
+        top: 10px;
+        bottom: 10px;
+        width: 3px;
+        background: var(--neon-cyan);
+        opacity: 0.3;
+      }
+      .timeline-item {
+        margin-bottom: 40px;
+        display: flex;
+        gap: 25px;
+        position: relative;
+      }
+      .timeline-item:last-child {
+        margin-bottom: 0;
+      }
+      .timeline-dot {
+        width: 18px;
+        height: 18px;
+        background: var(--neon-green);
+        border: 3px solid #050505;
+        border-radius: 50%;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 0 12px var(--neon-green);
+      }
+      .timeline-content {
+        flex: 1;
+      }
+
+      /* Footer */
+      footer {
+        background: #030303;
+        border-top: 1px solid var(--neon-cyan);
+        padding: 60px 20px 40px;
+        text-align: center;
+        color: #666;
+      }
+      .footer-links a {
+        color: var(--neon-cyan);
+        margin: 0 18px;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+      .footer-links a:hover {
+        color: var(--neon-green);
+        text-shadow: 0 0 12px var(--neon-green);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar (Netflix-style) -->
+    <nav>
+      <div class="nav-logo">
+        TINASHE<span style="color: #00ff00">_</span>HANDO
+      </div>
+      <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#research">RESEARCH</a>
+        <a href="#certifications">CERTS</a>
+      </div>
+      <a href="Profile (3).pdf" target="_blank" class="nav-cta"
+        >↓ DOWNLOAD CV</a
+      >
+    </nav>
+
+    <div id="canvas-container"></div>
+
+    <div class="container">
+      <!-- Hero -->
+      <h1 class="glitch" aria-label="TINASHE HANDO">TINASHE HANDO</h1>
+      <p class="hero-tagline">
+        ECE ENGINEER • QUANTUM COMPUTING RESEARCHER • BUILDING NEXT-GEN
+        INTELLIGENT SYSTEMS
+      </p>
+
+      <div class="profile-wrapper">
+        <div class="profile-frame">
+          <img
+            src="tinashe.png"
+            alt="Tinashe Hando"
+            class="profile-img"
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <!-- Terminal Intro -->
+      <div class="terminal">
+        <div class="terminal-header">
+          [CONNECTION ESTABLISHED] • Port 443 • Protocol: Quantum-Secure
+          Intelligent Systems
+        </div>
+        <div class="log">Executing ./load_full_profile.sh</div>
+        <div class="log">User: Tinashe Hando</div>
+        <div class="log">
+          Designation: ECE Engineer &amp; Quantum Computing Researcher
+        </div>
+        <div class="log">
+          Institution: Lovely Professional University, India
+        </div>
+        <div class="log">
+          Tech_Stack: Python • C++ • MATLAB • React • Node.js • Verilog •
+          Solidity
+        </div>
+        <div class="log">
+          <span class="typewriter-text"
+            >Loading complete research profile, experience &amp; projects...
+            Done.</span
+          >
+        </div>
+      </div>
+
+      <!-- About / Summary -->
+      <section id="about">
+        <h2 class="section-title">SUMMARY</h2>
+        <p
+          style="
+            max-width: 820px;
+            margin: 0 auto 60px;
+            font-size: 1.1rem;
+            color: #ddd;
+            text-align: center;
+          "
+        >
+          Tinashe Hando is an Electronics and Communication Engineering student
+          at Lovely Professional University with a strong focus on Artificial
+          Intelligence, Quantum Computing, and next-generation computing
+          systems. He has a solid foundation in digital and analog electronics,
+          signal processing, and control systems. Skilled in Python and C++, he
+          works with tools such as NumPy, Pandas, Scikit-learn, TensorFlow,
+          PyTorch, and MATLAB. His current interests include quantum algorithms,
+          quantum error correction, AI hardware systems, and intelligent
+          computing architectures.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section id="experience">
+        <h2 class="section-title">EXPERIENCE</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>Lovely Professional University (LPU)</h3>
+              <div class="meta">
+                Student • August 2023 – Present (2 years 9 months) • India
+              </div>
+              <p>
+                B.Tech in Electronics &amp; Communication Engineering with
+                active research in quantum computing, AI-driven systems, and
+                intelligent communication networks.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>Silicon Forest Club</h3>
+              <div class="meta">
+                Member • September 2023 – October 2025 (2 years 2 months)
+              </div>
+              <p>
+                Active member contributing to technical discussions, workshops,
+                and projects focused on emerging technologies in electronics and
+                computing.
+              </p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>Earth5R</h3>
+              <div class="meta">
+                AI &amp; ML Content Writer • March 2025 – August 2025 (6 months)
+                • Mumbai, India
+              </div>
+              <p>
+                Created technical content on Artificial Intelligence and Machine
+                Learning applications, particularly in sustainability and
+                healthcare domains.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section>
+        <h2 class="section-title">EDUCATION</h2>
+        <div class="card" style="max-width: 800px; margin: 0 auto">
+          <h3>Lovely Professional University (LPU)</h3>
+          <div class="meta">
+            B.Tech., Electronics and Communication Engineering • August 2023 –
+            July 2027
+          </div>
+          <p>School of Electronics • Amritsar/Ludhiana Area, India</p>
+        </div>
+      </section>
+
+      <!-- Skills & Tech Stack -->
+      <section id="skills">
+        <h2 class="section-title">SKILLS &amp; TECH STACK</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Top Skills</h3>
+            <p style="font-size: 1.1rem; color: #fff">
+              Verilog • PostgreSQL • Node.js
+            </p>
+          </div>
+          <div class="card">
+            <h3>Languages</h3>
+            <p>
+              English (Native or Bilingual)<br />Shona (Native or Bilingual)
+            </p>
+          </div>
+          <div class="card">
+            <h3>Programming &amp; Frameworks</h3>
+            <p>
+              <img
+                src="https://skillicons.dev/icons?i=python,cpp,c,java,ts,javascript,solidity"
+                alt="Languages"
+                style="height: 32px; margin-bottom: 12px"
+              /><br />
+              <img
+                src="https://skillicons.dev/icons?i=html,css,react,tailwind,jquery,vite"
+                alt="Frontend"
+                style="height: 32px; margin-bottom: 12px"
+              /><br />
+              <img
+                src="https://skillicons.dev/icons?i=nodejs,express,flask,firebase,supabase"
+                alt="Backend"
+                style="height: 32px; margin-bottom: 12px"
+              />
+            </p>
+          </div>
+          <div class="card">
+            <h3>Engineering &amp; Tools</h3>
+            <p>
+              <img
+                src="https://skillicons.dev/icons?i=matlab,arduino,git,github,linux,anaconda,eclipse"
+                alt="Tools"
+                style="height: 32px"
+              /><br /><br />
+              MATLAB • Simulink • NumPy • Pandas • Scikit-learn • TensorFlow •
+              PyTorch • Verilog
+            </p>
+          </div>
+          <div class="card">
+            <h3>Databases</h3>
+            <p>
+              <img
+                src="https://skillicons.dev/icons?i=mongodb,mysql,postgres"
+                alt="Databases"
+                style="height: 32px"
+              />
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <h2 class="section-title">FEATURED PROJECTS</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Quantum Computing &amp; ML</h3>
+            <div class="meta">[Python / Quantum Algorithms]</div>
+            <p>
+              Exploring quantum algorithms and Quantum Machine Learning models
+              at the intersection of AI and quantum systems.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Drone Path Planning</h3>
+            <div class="meta">[MATLAB / Simulink / Control Systems]</div>
+            <p>
+              Intelligent drone navigation simulation with obstacle avoidance
+              and realistic control dynamics.
+            </p>
+          </div>
+          <div class="card">
+            <h3>ECG Signal Processing</h3>
+            <div class="meta">[Signal Processing / ML / Healthcare]</div>
+            <p>
+              Full pipeline: filtering, R-peak detection, QRS complex analysis
+              for healthcare data.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Real-Time Chat Application</h3>
+            <div class="meta">[Full Stack / WebSockets]</div>
+            <p>
+              Enterprise-inspired real-time messaging platform using modern web
+              architecture.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Hospital Management System</h3>
+            <div class="meta">[Node.js • PostgreSQL • Full Stack]</div>
+            <p>
+              Complete system for patient records, hospital operations, and
+              administrative workflows.
+            </p>
+          </div>
+          <div class="card">
+            <h3>DSA Game App</h3>
+            <div class="meta">[Gamified Learning]</div>
+            <p>
+              Interactive platform for teaching Data Structures &amp; Algorithms
+              through gameplay.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Research Interests & Vision -->
+      <section id="research">
+        <h2 class="section-title">RESEARCH INTERESTS &amp; VISION</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Core Interests</h3>
+            <p>
+              Quantum Computing • Quantum Algorithms • Quantum Machine Learning
+              • Image Processing • Intelligent Communication Systems • AI
+              Hardware Systems • Quantum Error Correction
+            </p>
+          </div>
+          <div class="card">
+            <h3>Current Work</h3>
+            <p>
+              Quantum algorithm exploration • MATLAB control systems simulation
+              • AI-based signal processing • Autonomous drone navigation •
+              Healthcare data analysis using ML
+            </p>
+          </div>
+          <div class="card">
+            <h3>Long-Term Vision</h3>
+            <p>
+              Contribute to AI-assisted communication networks, scalable quantum
+              computing systems, and intelligent autonomous control
+              architectures.
+            </p>
+          </div>
+        </div>
+        <p
+          style="
+            text-align: center;
+            margin-top: 40px;
+            font-size: 1rem;
+            opacity: 0.8;
+          "
+        >
+          Publications, IEEE papers &amp; preprints coming soon • Google Scholar
+          • ResearchGate • ORCID
+        </p>
+      </section>
+
+      <!-- Certifications -->
+      <section id="certifications">
+        <h2 class="section-title">CERTIFICATIONS</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Introduction to Web Design and Development</h3>
+          </div>
+          <div class="card">
+            <h3>Hands-on Data Science and AI for Healthcare</h3>
+          </div>
+          <div class="card"><h3>Basics of Data Visualization Analysis</h3></div>
+          <div class="card">
+            <h3>Engage the Likability Effect in the Job Search</h3>
+          </div>
+          <div class="card"><h3>Graphic Designing and Copywriting</h3></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-links">
+        <a
+          href="https://www.linkedin.com/in/tinashe-h-736512321/"
+          target="_blank"
+          >LinkedIn</a
+        >
+        <a
+          href="https://tinashe2023.github.io/Eastern-Sojourner/"
+          target="_blank"
+          >Blog</a
+        >
+        <a href="https://github.com/Tinashe2023" target="_blank">GitHub</a>
+        <a href="tel:9815781860">+91 9815781860</a>
+        <a href="mailto:tinashe.12304367@lpu.in">tinashe.12304367@lpu.in</a>
+      </div>
+      <p style="margin-top: 30px">
+        © 2026 Tinashe Hando • Built in the neon glow of quantum circuits
+      </p>
+      <p style="font-size: 0.8rem; margin-top: 10px">
+        Zimbabwean • ECE @ LPU • India
+      </p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script>
+      // 3D Canvas (optimized - same as before)
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+      const renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+      });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document
+        .getElementById("canvas-container")
+        .appendChild(renderer.domElement);
+
+      const geometry = new THREE.IcosahedronGeometry(2.5, 1);
+      const material = new THREE.MeshBasicMaterial({
+        color: 0x00ffcc,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.4,
+      });
+      const coreObject = new THREE.Mesh(geometry, material);
+      scene.add(coreObject);
+
+      const particlesGeometry = new THREE.BufferGeometry();
+      const particlesCount = 500;
+      const posArray = new Float32Array(particlesCount * 3);
+      for (let i = 0; i < particlesCount * 3; i++)
+        posArray[i] = (Math.random() - 0.5) * 20;
+      particlesGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(posArray, 3),
+      );
+      const particlesMaterial = new THREE.PointsMaterial({
+        size: 0.02,
+        color: 0x00ff00,
+        transparent: true,
+        opacity: 0.6,
+      });
+      const particlesMesh = new THREE.Points(
+        particlesGeometry,
+        particlesMaterial,
+      );
+      scene.add(particlesMesh);
+
+      camera.position.z = 6;
+
+      let mouseX = 0,
+        mouseY = 0,
+        targetX = 0,
+        targetY = 0;
+      const windowHalfX = window.innerWidth / 2;
+      const windowHalfY = window.innerHeight / 2;
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX - windowHalfX;
+        mouseY = e.clientY - windowHalfY;
+      });
+
+      function animate() {
+        requestAnimationFrame(animate);
+        targetX = mouseX * 0.001;
+        targetY = mouseY * 0.001;
+        coreObject.rotation.y +=
+          0.005 + (targetX - coreObject.rotation.y) * 0.05;
+        coreObject.rotation.x +=
+          0.005 + (targetY - coreObject.rotation.x) * 0.05;
+        particlesMesh.rotation.y -= 0.001;
+        particlesMesh.rotation.x += 0.0005;
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // Smooth scroll for navbar
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          if (this.getAttribute("href") === "#") return;
+          e.preventDefault();
+          document
+            .querySelector(this.getAttribute("href"))
+            .scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    </script>
+  </body>
+</html>
